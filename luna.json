@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-06",
+  "location": "London, England",
+  "phase": "Waning Crescent",
+  "status": "Waning",
+  "illumination": 8.5,
+  "phase_angle": 326.19,
+  "image": "/images/lunar/90wn.png",
+  "moonrise": "05:27",
+  "moonset": "13:50",
+  "highest_time": "09:43",
+  "highest_elevation": 16.52,
+  "moonrise_azimuth": 124.19,
+  "moonset_azimuth": 233.35,
+  "source": "MET Norway"
+}
