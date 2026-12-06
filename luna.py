@@ -6,7 +6,13 @@ import urllib.request
 
 from datetime import datetime
 from zoneinfo import ZoneInfo
-
+from datetime import timezone
+from skyfield.api import load
+from skyfield import almanac
+from skyfield.api import (
+    load_constellation_map,
+    load_constellation_names
+)
 
 # ==========================================
 # CONFIGURATION
@@ -242,6 +248,170 @@ def build_lunar_json(data):
 
     return result
 
+# ==========================================
+# EXTENDED LUNAR ASTRONOMY
+# ==========================================
+
+def calculate_extended_astronomy():
+
+    print("Calculating extended lunar astronomy...")
+
+    ts = load.timescale()
+
+    eph = load("de421.bsp")
+
+    earth = eph["earth"]
+    moon = eph["moon"]
+
+    now = datetime.now(timezone.utc)
+
+    t_now = ts.from_datetime(now)
+
+    # --------------------------------------
+    # DISTANCE FROM EARTH
+    # --------------------------------------
+
+    position = earth.at(t_now).observe(moon)
+
+    distance_km = round(
+        position.distance().km
+    )
+
+    # --------------------------------------
+    # ASTRONOMICAL CONSTELLATION
+    # --------------------------------------
+
+    constellation_map = load_constellation_map()
+
+    constellation_names = dict(
+        load_constellation_names()
+    )
+
+    constellation_code = constellation_map(
+        position.apparent()
+    )
+
+    constellation = constellation_names.get(
+        constellation_code,
+        constellation_code
+    )
+
+        # --------------------------------------
+    # TROPICAL ZODIAC
+    # --------------------------------------
+
+    from skyfield.framelib import ecliptic_frame
+
+    _, longitude, _ = (
+        position.apparent().frame_latlon(
+            ecliptic_frame
+        )
+    )
+
+    zodiac_signs = [
+        "Aries", "Taurus", "Gemini",
+        "Cancer", "Leo", "Virgo",
+        "Libra", "Scorpio", "Sagittarius",
+        "Capricorn", "Aquarius", "Pisces"
+    ]
+
+    # Correct J2000 longitude approximately
+    # for precession since epoch J2000.
+    years_since_2000 = (
+        now.year - 2000 +
+        (now.timetuple().tm_yday - 1) / 365.25
+    )
+
+    tropical_longitude = (
+        longitude.degrees +
+        years_since_2000 * (50.29 / 3600)
+    ) % 360
+
+    zodiac_index = int(
+        tropical_longitude // 30
+    ) % 12
+
+    zodiac = zodiac_signs[zodiac_index]
+
+    # --------------------------------------
+    # UPCOMING LUNAR PHASES
+    # --------------------------------------
+
+    t_start = t_now
+
+    t_end = ts.from_datetime(
+        now + __import__("datetime").timedelta(days=65)
+    )
+
+    phase_function = almanac.moon_phases(eph)
+
+    times, phases = almanac.find_discrete(
+        t_start,
+        t_end,
+        phase_function
+    )
+
+    phase_names = {
+        0: "New Moon",
+        1: "First Quarter",
+        2: "Full Moon",
+        3: "Last Quarter"
+    }
+
+    upcoming = {}
+
+    for t, phase_id in zip(times, phases):
+
+        name = phase_names[int(phase_id)]
+
+        if name not in upcoming:
+
+            event_datetime = (
+                t.utc_datetime()
+                .astimezone(TIMEZONE)
+            )
+
+            upcoming[name] = (
+                event_datetime.isoformat()
+            )
+
+    # --------------------------------------
+    # DAYS UNTIL FULL MOON
+    # --------------------------------------
+
+    next_full = upcoming.get("Full Moon")
+
+    days_until_full = None
+
+    if next_full:
+
+        full_datetime = datetime.fromisoformat(
+            next_full
+        )
+
+        difference = (
+            full_datetime -
+            now.astimezone(TIMEZONE)
+        )
+
+        days_until_full = round(
+            difference.total_seconds() / 86400,
+            1
+        )
+
+    return {
+
+        "distance_km": distance_km,
+
+        "constellation": constellation,
+
+        "zodiac": zodiac,
+
+        "days_until_full_moon": days_until_full,
+
+        "upcoming_phases": upcoming
+
+    }
 
 # ==========================================
 # MAIN
@@ -256,6 +426,10 @@ def main():
     lunar_data = build_lunar_json(
         raw_data
     )
+
+    extended_data = calculate_extended_astronomy()
+
+    lunar_data.update(extended_data)
 
     with open(
         OUTPUT_FILE,
