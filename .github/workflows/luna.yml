@@ -1,0 +1,43 @@
+name: Luna - Lunar Observations
+
+on:
+
+  schedule:
+    - cron: "15 0 * * *"
+    - cron: "15 12 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+
+  update-luna:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate lunar data
+        run: python luna.py
+
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add luna.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update lunar observations"
+            git push
+          fi
