@@ -39,6 +39,11 @@ jobs:
       # GENERATE LUNAR DATA
       # ----------------------------------
 
+      - name: Install astronomy dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install skyfield
+
       - name: Generate lunar data
         run: python luna.py
 
