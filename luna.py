@@ -166,7 +166,13 @@ def build_lunar_json(data):
 
     properties = data["properties"]
 
-    angle = properties["moonphase"]["value"]
+    moonphase = properties["moonphase"]
+
+    angle = (
+        moonphase["value"]
+        if isinstance(moonphase, dict)
+        else float(moonphase)
+    )
 
     phase, illumination, waxing = (
         calculate_phase(angle)
