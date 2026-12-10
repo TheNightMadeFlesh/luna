@@ -13,14 +13,14 @@
   "moonrise_azimuth": 137.44,
   "moonset_azimuth": 223.26,
   "source": "MET Norway",
-  "distance_km": 405942,
+  "distance_km": 406259,
   "constellation": "Sagittarius",
   "zodiac": "Capricorn",
-  "days_until_full_moon": 13.9,
+  "days_until_full_moon": 13.5,
   "upcoming_phases": {
-    "First Quarter": "2026-12-17T05:42:40.077672+00:00",
-    "Full Moon": "2026-12-24T01:28:14.117346+00:00",
-    "Last Quarter": "2026-12-30T18:59:29.632956+00:00",
+    "First Quarter": "2026-12-17T05:42:40.077632+00:00",
+    "Full Moon": "2026-12-24T01:28:14.117225+00:00",
+    "Last Quarter": "2026-12-30T18:59:29.632875+00:00",
     "New Moon": "2027-01-07T20:24:23.233250+00:00"
   }
 }
