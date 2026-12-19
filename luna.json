@@ -13,14 +13,14 @@
   "moonrise_azimuth": 67.24,
   "moonset_azimuth": 288.75,
   "source": "MET Norway",
-  "distance_km": 377987,
+  "distance_km": 374818,
   "constellation": "Pisces",
   "zodiac": "Aries",
-  "days_until_full_moon": 4.9,
+  "days_until_full_moon": 4.4,
   "upcoming_phases": {
-    "Full Moon": "2026-12-24T01:28:14.117145+00:00",
-    "Last Quarter": "2026-12-30T18:59:29.632795+00:00",
-    "New Moon": "2027-01-07T20:24:23.233411+00:00",
+    "Full Moon": "2026-12-24T01:28:14.117265+00:00",
+    "Last Quarter": "2026-12-30T18:59:29.632755+00:00",
+    "New Moon": "2027-01-07T20:24:23.233451+00:00",
     "First Quarter": "2027-01-15T20:34:30.921484+00:00"
   }
 }
