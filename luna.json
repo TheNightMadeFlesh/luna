@@ -13,14 +13,14 @@
   "moonrise_azimuth": 61.56,
   "moonset_azimuth": 302.0,
   "source": "MET Norway",
-  "distance_km": 360090,
+  "distance_km": 362023,
   "constellation": "Cancer",
   "zodiac": "Leo",
-  "days_until_full_moon": 27.3,
+  "days_until_full_moon": 26.8,
   "upcoming_phases": {
-    "Last Quarter": "2026-12-30T18:59:29.632915+00:00",
-    "New Moon": "2027-01-07T20:24:23.233250+00:00",
-    "First Quarter": "2027-01-15T20:34:30.921565+00:00",
-    "Full Moon": "2027-01-22T12:17:23.085002+00:00"
+    "Last Quarter": "2026-12-30T18:59:29.632755+00:00",
+    "New Moon": "2027-01-07T20:24:23.233411+00:00",
+    "First Quarter": "2027-01-15T20:34:30.921525+00:00",
+    "Full Moon": "2027-01-22T12:17:23.084962+00:00"
   }
 }
